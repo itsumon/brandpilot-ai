@@ -1,4 +1,4 @@
-BrandPilot AI - Testing Guide
+BrandPilot AI  Testing Guide
 
 Functional Testing Checklist
 
@@ -26,7 +26,7 @@ Problem description
 Steps to reproduce
 Expected result
 Actual result
-Screenshot (if available)
+
 
 Testing Environment
 Test using updated versions of Chrome, Edge, and Firefox.
