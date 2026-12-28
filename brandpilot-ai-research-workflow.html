@@ -166,9 +166,28 @@ html,body,.shell,.main,.content,.page,.topbar{background:#fff!important;color:#1
 </section>
 
 <section class="page" id="about">
- <div class="head"><div><div class="eyebrow">ABOUT THE CREATOR</div><h1>About Sumon Mahmud</h1><p>Professional context and official links behind this content workspace.</p></div></div>
- <div class="about-brand-panel"><div class="eyebrow about-accent">IT SUMON · DIGITAL GROWTH & PERFORMANCE MARKETING</div><h2 style="font-size:28px;margin:8px 0 6px">Sumon Mahmud</h2><p style="max-width:760px;line-height:1.8">Google Ads and Conversion Tracking Specialist focused on helping businesses make better marketing decisions through reliable advertising, analytics and measurement systems.</p><div style="margin:14px 0"><span class="about-pill">Google Ads & PPC</span><span class="about-pill">GA4 & GTM</span><span class="about-pill">Enhanced Conversions</span><span class="about-pill">Server-Side Tracking</span><span class="about-pill">Meta Pixel & CAPI</span><span class="about-pill">Shopify Analytics</span></div><a class="about-link" href="https://www.itsumon.com/" target="_blank" rel="noopener noreferrer">Visit itsumon.com ↗</a></div>
- <div class="grid twocol" style="margin-top:16px"><div class="card"><div class="sectiontitle"><h3>Professional focus</h3></div><p>Sumon works across eCommerce, Shopify, SaaS and local-service businesses, with a focus on Google Ads, PPC, web analytics, conversion tracking and marketing performance optimization.</p><p class="muted">The tool uses this profile only when you choose to include a relevant personal perspective in a post. It should not insert credentials or personal claims into every draft.</p></div><div class="card"><div class="sectiontitle"><h3>Official website</h3></div><p><a href="https://www.itsumon.com/" target="_blank" rel="noopener noreferrer">https://www.itsumon.com/</a></p><p class="muted">Click the Sumon Mahmud profile name in the sidebar to open the same website.</p><p class="muted">BrandPilot AI is currently a local HTML prototype. Live web research, AI-powered drafting, trend verification and multi-user cloud sync require a production backend and connected services.</p></div></div>
+ <div class="head"><div><div class="eyebrow">ABOUT THE CREATOR</div><h1>About Sumon Mahmud</h1><p>Meet the marketing and measurement specialist behind this workspace, and explore his work and products.</p></div></div>
+ <div class="about-brand-panel">
+  <div class="eyebrow about-accent">IT SUMON · DIGITAL GROWTH & PERFORMANCE MARKETING</div>
+  <h2 style="font-size:30px;margin:8px 0 6px">Sumon Mahmud</h2>
+  <p style="max-width:820px;line-height:1.85">I'm Sumon Mahmud, a Google Ads & Conversion Tracking Specialist with 8+ years of experience. I help eCommerce, DTC, and SaaS businesses grow through Google Ads, GA4, GTM, Offline Conversion Tracking, and Server-Side Tracking. Founder of IT SUMON and creator of AdMarko.</p>
+  <div style="margin:14px 0"><span class="about-pill">Google Ads & PPC</span><span class="about-pill">GA4 & GTM</span><span class="about-pill">Enhanced Conversions</span><span class="about-pill">Offline Conversion Tracking</span><span class="about-pill">Server-Side Tracking</span><span class="about-pill">Meta Pixel & CAPI</span><span class="about-pill">Shopify Analytics</span><span class="about-pill">Marketing Performance</span></div>
+  <a class="about-link" href="https://www.itsumon.com/" target="_blank" rel="noopener noreferrer">Visit IT SUMON ↗</a>
+ </div>
+ <div class="grid twocol" style="margin-top:16px">
+  <div class="card"><div class="sectiontitle"><h3>Professional background</h3></div>
+   <p>With 8+ years of hands-on experience, Sumon works with eCommerce, Shopify, SaaS, DTC, B2B and local-service businesses. His work focuses on building reliable advertising, analytics and conversion measurement systems that help businesses make better decisions.</p>
+   <p>His core areas include Google Ads campaign management, GA4 implementation, Google Tag Manager, Enhanced Conversions, Server-Side Tracking, Meta Pixel and Conversion API, and performance measurement.</p>
+   <p>He is also the founder of IT SUMON and Analytic Learner, initiatives focused on digital marketing, analytics, technology and professional education.</p>
+  </div>
+  <div class="card"><div class="sectiontitle"><h3>Official website & work</h3></div>
+   <p><b>Personal website</b><br><a href="https://www.itsumon.com/" target="_blank" rel="noopener noreferrer">https://www.itsumon.com/</a></p>
+   <p><b>AdMarko</b><br><a href="https://www.admarko.tech/" target="_blank" rel="noopener noreferrer">https://www.admarko.tech/</a></p>
+   <p class="muted">AdMarko is a Google Ads search-term auditing tool designed to help identify search terms that spend budget without generating conversions, review account performance and support practical account audits.</p>
+   <p><b>Analytic Learner</b><br><a href="https://analyticlearner.com/" target="_blank" rel="noopener noreferrer">https://analyticlearner.com/</a></p>
+  </div>
+ </div>
+ <div class="card" style="margin-top:16px"><div class="sectiontitle"><h3>About this workspace</h3></div><p>BrandPilot is a content planning and writing workspace created to organize business context, hook ideas, post drafts, comment research and saved content in one place. This release is a standalone browser-based prototype. It stores workspace data locally in the browser and does not include live web research, connected model-based writing or cloud synchronization.</p></div>
 </section>
 
 <section class="page" id="settings">
@@ -180,11 +199,11 @@ html,body,.shell,.main,.content,.page,.topbar{background:#fff!important;color:#1
 </div></main></div><div class="toast" id="toast"></div>
 
 <script>
-const PAGES=['dashboard','brief','hooks','writer','comments','library','settings'];let activeFilter='all',lastPost='',lastComment='',selectedHook='';
+const PAGES=['dashboard','brief','hooks','writer','comments','library','about','settings'];let activeFilter='all',lastPost='',lastComment='',selectedHook='';
 const $=id=>document.getElementById(id);
 const briefIds=['business','industry','location','offer','audience','awareness','expertise','proof','sources','platform','language','voice','avoid'];
 function notify(s){let t=$('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
-function go(id){PAGES.forEach(p=>$(p).classList.toggle('active',p===id));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));$('crumb').textContent=({dashboard:'Dashboard',brief:'Business Brief',hooks:'Hook Research Lab',writer:'Post Writer',comments:'Comment Research',library:'Content Library',settings:'Settings & Data'})[id];if(id==='library')renderLibrary();window.scrollTo({top:0,behavior:'smooth'})}
+function go(id){PAGES.forEach(p=>$(p).classList.toggle('active',p===id));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));$('crumb').textContent=({dashboard:'Dashboard',brief:'Business Brief',hooks:'Hook Research Lab',writer:'Post Writer',comments:'Comment Research',library:'Content Library',about:'About Sumon',settings:'Settings & Data'})[id];if(id==='library')renderLibrary();window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
 function getBrief(){let o={};briefIds.forEach(k=>o[k]=$(k).value.trim());return o}
 function store(){localStorage.setItem('bp2_brief',JSON.stringify(getBrief()));updateDash();notify('Business brief saved in this browser.')}
