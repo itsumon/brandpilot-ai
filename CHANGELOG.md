@@ -17,8 +17,8 @@ Added About Sumon section.
 
 Future Improvements
 
-- Real AI API integration.
-- Live web research.
-- User authentication.
-- Cloud database and synchronization.
-- Advanced content analytics.
+Real AI API integration.
+Live web research.
+User authentication.
+Cloud database and synchronization.
+Advanced content analytics.
