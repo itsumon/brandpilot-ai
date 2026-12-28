@@ -22,11 +22,11 @@ Responsive layout works on mobile and desktop.
 Bug Reporting
 
 When reporting a bug, include:
-- Problem description
-- Steps to reproduce
-- Expected result
-- Actual result
-- Screenshot (if available)
+Problem description
+Steps to reproduce
+Expected result
+Actual result
+Screenshot (if available)
 
 Testing Environment
 Test using updated versions of Chrome, Edge, and Firefox.
