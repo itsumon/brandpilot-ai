@@ -122,18 +122,18 @@ html,body,.shell,.main,.content,.page,.topbar{background:#fff!important;color:#1
   <div class="card"><div class="sectiontitle"><h3>Writing brief</h3><span>Build from selected hook</span></div><div class="stack">
    <div class="field"><div class="sectiontitle"><label>Selected hook</label><button class="tiny" type="button" onclick="clearSelectedHook()">Clear selected hook</button></div><textarea id="selectedHook" placeholder="Select a hook from Hook Research Lab, or paste one here."></textarea></div>
    <div class="field"><label>Platform</label><select id="writePlatform"><option>LinkedIn</option><option>Facebook</option></select></div>
-   <div class="field"><label>Language</label><select id="writeLang"><option>English</option><option>Bangla</option></select></div><div class="hint">Bangla mode keeps the writing Bengali-first. Short industry terms may appear naturally inside Bengali sentences; full English sentences in pasted evidence are filtered out. For best results, provide evidence in the selected language.</div>
+   <div class="field"><label>Language</label><select id="writeLang"><option>English</option><option>Bangla</option></select></div><div class="hint">English mode produces English-only drafts; Bangla mode produces Bengali drafts. Facebook Bangla posts may include a small number of familiar English industry terms. Provide your hook and supporting evidence in the selected language.</div>
    <div class="field"><label>Writing voice</label><select id="writingVoice"><option value="natural">Natural and conversational</option><option value="analytical">Analytical and evidence-led</option><option value="direct">Direct and concise</option><option value="story">Warm and reflective</option><option value="professional">Professional and authoritative</option></select></div>
    <div class="field"><label>Humanization level</label><select id="humanizeLevel"><option value="balanced">Balanced — natural but polished</option><option value="strong">Strong — varied rhythm and less formal phrasing</option><option value="minimal">Minimal — keep it structured and professional</option></select></div>
    <div class="field"><label>Post type / content intent</label><select id="postType"><option value="educational">Educational insight</option><option value="opinion">Professional opinion</option><option value="howto">Practical how-to / checklist</option><option value="story">Personal story (use only supplied experience)</option><option value="case">Case study / project lesson (use supplied facts only)</option><option value="industry">Industry observation</option><option value="promotional">Service / offer promotion</option><option value="question">Discussion-led post</option></select></div>
-   <div class="field"><label>Post length</label><select id="postLength" onchange="toggleCustomWordLimit()"><option value="short">Short (100–150 words)</option><option value="medium" selected>Medium (150–300 words)</option><option value="long">Long (300–550 words)</option><option value="custom">Custom word limit</option></select></div><div class="field" id="customWordLimitWrap" style="display:none"><label>Custom maximum words (100–2,000)</label><input id="customWordLimit" type="number" min="100" max="2000" step="10" value="600" placeholder="Enter 100–2000"></div>
+   <div class="field"><label>Post length (character target)</label><select id="postLength"><option value="500">Short — at least 500 characters</option><option value="1000">Around 1,000 characters</option><option value="1500">Around 1,500 characters</option><option value="2000" selected>Around 2,000 characters</option><option value="3000">Long — around 3,000 characters</option><option value="5000">Extra long — around 5,000 characters</option><option value="10000">Very long — around 10,000 characters</option></select><span class="hint">Character target, not a guarantee. Longer drafts need specific facts, examples and context; this offline tool will not pad with repeated filler.</span></div>
    <div class="field"><label>Story / argument structure</label><select id="structure"><option>Insight → Explanation → Practical takeaway</option><option>Problem → Why it happens → Solution</option><option>Personal observation → Lesson → Question</option><option>Myth → Reality → Evidence</option><option>Contrarian view → Reasoning → Nuance</option></select></div>
    <div class="field"><label>Supporting facts / examples / evidence</label><textarea id="writeEvidence" placeholder="Provide only real facts, examples or observations you can stand behind."></textarea></div>
    <div class="field"><label>Include a short section about me / my expertise?</label><select id="includeAbout"><option value="no">No — keep the post focused on the topic</option><option value="yes">Yes — add a relevant, brief perspective</option></select></div>
    <div class="field"><label>Include a CTA?</label><select id="includeCTA" onchange="toggleCTAOptions()"><option value="no">No CTA</option><option value="yes">Yes, include a CTA</option></select></div>
    <div class="field" id="ctaOptionsWrap" style="display:none"><label>CTA type</label><select id="closing"><option value="question">Ask a thoughtful question</option><option value="discussion">Invite relevant discussion</option><option value="booking">Invite a booking / consultation</option><option value="profile">Invite readers to learn about my work</option><option value="service">Soft service-related CTA</option></select></div>
-   <button class="btn primary" id="postRunBtn" onclick="draftPost()">Develop post draft</button><div class="processbox" id="postProcess"><div class="process-title">Preparing your post draft</div><div class="process-line" id="postStep1">Validating the selected hook and evidence</div><div class="process-line" id="postStep2">Reviewing the selected platform and language</div><div class="process-line" id="postStep3">Organizing the post structure and argument</div><div class="process-line" id="postStep4">Preparing the platform-appropriate wording</div><div class="process-line" id="postStep5">Finalizing the editable draft</div><div class="processbar"><span id="postProgress"></span></div><div class="hint">15-second local preparation sequence. No live research or AI model is connected in this HTML version.</div></div>
-   <div class="callout">A strong production workflow should research first, then outline, draft, run a factuality/tone critique, and revise. This offline preview does not perform external research or real model reasoning.</div>
+   <button class="btn primary" id="postRunBtn" onclick="draftPost()">Develop post draft</button><div class="processbox" id="postProcess"><div class="process-title">Preparing your post draft</div><div class="process-line" id="postStep1">Validating the selected hook and evidence</div><div class="process-line" id="postStep2">Reviewing the selected platform and language</div><div class="process-line" id="postStep3">Organizing the post structure and argument</div><div class="process-line" id="postStep4">Preparing the platform-appropriate wording</div><div class="process-line" id="postStep5">Finalizing the editable draft</div><div class="processbar"><span id="postProgress"></span></div><div class="hint">Offline preparation only. No API, live research or connected language model is used.</div></div>
+   <div class="callout">Offline mode: drafts are assembled from structured writing patterns and the information you provide. It cannot verify live trends, browse sources or independently confirm facts. Add evidence for stronger, more specific posts.</div>
   </div></div>
   <div class="card"><div class="sectiontitle"><h3>Post draft</h3><span id="draftMeta">Waiting for a selected hook</span></div><div id="postOutput" class="output empty">Your developed post will appear here.</div><div class="actionrow"><button class="btn secondary" onclick="copyText('postOutput')">Copy draft</button><button class="btn outline" onclick="saveDraft('post')">Save to library</button><button class="btn outline" onclick="go('hooks')">Choose another hook</button><button class="btn outline" onclick="clearPostDraft()">Clear draft</button></div></div>
  </div>
@@ -149,7 +149,7 @@ html,body,.shell,.main,.content,.page,.topbar{background:#fff!important;color:#1
    <div class="field"><label>Your point of view</label><textarea id="commentView" placeholder="What do you genuinely think? Add your own expertise or a respectful counterpoint."></textarea></div>
    <div class="field"><label>Comment language</label><select id="commentLang"><option>English</option><option>Bangla</option></select></div>
    <div class="field"><label>Desired contribution</label><select id="commentPurpose"><option>Add a useful insight</option><option>Ask a thoughtful question</option><option>Share a relevant professional perspective</option><option>Respectfully challenge an assumption</option><option>Brief, meaningful acknowledgement</option></select></div>
-   <div class="actionrow"><button class="btn primary" id="commentRunBtn" onclick="analyzeComment()">Analyze post & prepare comment</button><button class="btn outline" type="button" onclick="clearCommentInputs()">Clear inputs</button></div><div class="processbox" id="commentProcess"><div class="process-title">Analyzing the supplied post</div><div class="process-line" id="commentStep1">Reading the supplied post text</div><div class="process-line" id="commentStep2">Extracting the main point and key ideas</div><div class="process-line" id="commentStep3">Reviewing tone and discussion signals</div><div class="process-line" id="commentStep4">Matching your point of view and language</div><div class="process-line" id="commentStep5">Preparing the comment draft</div><div class="processbar"><span id="commentProgress"></span></div><div class="hint">15-second local text-analysis sequence. No live source retrieval or AI model is connected.</div></div>
+   <div class="actionrow"><button class="btn primary" id="commentRunBtn" onclick="analyzeComment()">Analyze post & prepare comment</button><button class="btn outline" type="button" onclick="clearCommentInputs()">Clear inputs</button></div><div class="processbox" id="commentProcess"><div class="process-title">Analyzing the supplied post</div><div class="process-line" id="commentStep1">Reading the supplied post text</div><div class="process-line" id="commentStep2">Extracting the main point and key ideas</div><div class="process-line" id="commentStep3">Reviewing tone and discussion signals</div><div class="process-line" id="commentStep4">Matching your point of view and language</div><div class="process-line" id="commentStep5">Preparing the comment draft</div><div class="processbar"><span id="commentProgress"></span></div><div class="hint">Local text analysis only; no live source retrieval or connected language model.</div></div>
    <div class="callout">A URL alone does not guarantee access to LinkedIn/Facebook content. In the production app, use accessible public sources or user-pasted text; never bypass login walls or platform restrictions.</div>
   </div></div>
   <div class="stack">
@@ -355,31 +355,59 @@ function saveHook(id){let h=read('bp2_hooks').find(x=>x.id===id);if(!h)return;le
 function toggleCTAOptions(){
  $('ctaOptionsWrap').style.display=$('includeCTA').value==='yes'?'block':'none';
 }
-function cleanGeneratedText(text,lang){
- let t=String(text||'').replace(/[—–]/g,', ').replace(/;/g,',').replace(/[ \t]+/g,' ');
- if(lang==='Bangla'){
+function cleanGeneratedText(text,lang,platform){
+ let t=String(text||'').replace(/\r/g,'').replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n');
+ // Preserve paragraph breaks and remove only sentences clearly written in the wrong script.
+ const blocks=t.split(/\n\s*\n/).map(block=>block.split(/(?<=[.!?।])\s+/).map(x=>x.trim()).filter(Boolean).filter(sentence=>{
+  const bn=(sentence.match(/[\u0980-\u09FF]/g)||[]).length;
+  const en=(sentence.match(/[A-Za-z]/g)||[]).length;
+  if(lang==='English') return bn===0;
+  if(platform==='LinkedIn') return !(en>0 && bn===0);
+  return !(en>0 && bn===0);
+ }).join(' ')).filter(Boolean);
+ t=blocks.join('\n\n');
+ if(lang==='Bangla'&&platform==='LinkedIn'){
+  // Retain product and measurement names where needed; remove stray English sentences, not paragraph layout.
   t=t.replace(/\b(From my perspective|The takeaway|In conclusion|First|Second|Finally|What matters most|The practical lesson)\b/gi,'');
-  // In Bangla mode, discard full English sentences from pasted evidence.
-  // Short English industry terms inside Bengali sentences remain untouched.
-  t=t.split(/(?<=[.!?।])\s+/).filter(sentence=>{
-   const bn=(sentence.match(/[\u0980-\u09FF]/g)||[]).length;
-   const en=(sentence.match(/[A-Za-z]/g)||[]).length;
-   return bn>0 && bn>=en;
-  }).join(' ');
  }
- return t.replace(/\n{3,}/g,'\n\n').trim();
+ return t.replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
 }
-function toggleCustomWordLimit(){
- $('customWordLimitWrap').style.display=$('postLength').value==='custom'?'block':'none';
+function getPostCharacterTarget(){return Math.max(500,Math.min(10000,Number($('postLength').value)||2000));}
+function addFacebookEnglishTerms(text,target){
+ // Use a few familiar English marketing terms naturally; never append an artificial glossary.
+ if(target<1200)return text;
+ const swaps=[['বিজ্ঞাপনের ফলাফল','ad performance'],['রূপান্তর পরিমাপ','conversion tracking'],['গ্রাহকের আগ্রহ','customer intent'],['প্রচারাভিযানের বাজেট','campaign budget'],['তথ্য বিশ্লেষণ','data analysis']];
+ let out=text; for(const [bn,en] of swaps){if(out.includes(bn))out=out.replace(bn,bn+' ('+en+')');}
+ return out;
 }
-function getPostWordLimit(){
- const mode=$('postLength').value;
- if(mode==='short')return {min:100,max:150};
- if(mode==='medium')return {min:150,max:300};
- if(mode==='long')return {min:300,max:550};
- const n=Number($('customWordLimit').value);
- if(!Number.isInteger(n)||n<100||n>2000){notify('Custom word limit must be a whole number from 100 to 2,000.');return null}
- return {min:100,max:n};
+function expandDraftToTarget(text,target,lang,topic,postType){
+ // Expand only with distinct, topic-linked sections. Never loop generic filler to hit a character count.
+ let out=String(text||'').trim();
+ const en=[
+  ['**What to examine before acting**',`Before changing the approach to ${topic}, establish the baseline. Check what is already working, where the drop-off occurs, which audience segment is affected and whether the measurement is reliable. Without that baseline, a change may look successful while the underlying problem remains.`],
+  ['**A practical decision framework**',`Start with the business outcome, not the tool or tactic. Identify one specific constraint, list the evidence that supports it, and separate confirmed observations from assumptions. Then choose one controlled test with a clear success measure and a review date.`],
+  ['**Where teams often lose clarity**',`Teams can confuse activity with progress: more campaigns, more content or more reports do not automatically create better outcomes. The useful question is whether each activity changes a customer decision or improves a measurable business result.`],
+  ['**What a useful review should include**',`Review the audience, offer, customer journey, implementation quality and the quality of the data together. If one of these is weak, the conclusion drawn from the overall result may be misleading. Document what is known and what still needs validation.`],
+  ['**The takeaway**',`There is no universal shortcut. A sound decision comes from understanding the specific situation, checking the evidence and learning from a properly measured change. That process is more dependable than copying a tactic simply because it is popular.`]
+ ];
+ const bn=[
+  ['**কাজ শুরুর আগে যা যাচাই করবেন**',`${topic} নিয়ে সিদ্ধান্ত বদলানোর আগে বর্তমান অবস্থার একটি পরিষ্কার ধারণা নিন। কোন অংশ ভালো কাজ করছে, কোথায় সমস্যা হচ্ছে, কোন গ্রাহকগোষ্ঠী বেশি প্রভাবিত হচ্ছে এবং তথ্য ঠিকভাবে মাপা হচ্ছে কি না—এসব যাচাই করুন। এই ভিত্তি ছাড়া পরিবর্তনের ফল সঠিকভাবে বোঝা কঠিন।`],
+  ['**সিদ্ধান্ত নেওয়ার ব্যবহারিক পদ্ধতি**',`প্রথমে টুল বা কৌশল নয়, ব্যবসার কাঙ্ক্ষিত ফল নির্ধারণ করুন। একটি নির্দিষ্ট বাধা চিহ্নিত করুন, সেটির পক্ষে থাকা তথ্য লিখুন এবং নিশ্চিত পর্যবেক্ষণকে অনুমান থেকে আলাদা রাখুন। এরপর একটি নিয়ন্ত্রিত পরীক্ষা চালান, যেখানে সফলতার মাপকাঠি ও পর্যালোচনার সময় আগে থেকেই ঠিক থাকবে।`],
+  ['**কোথায় সিদ্ধান্তের স্বচ্ছতা নষ্ট হয়**',`অনেক সময় কাজের পরিমাণকেই অগ্রগতি মনে করা হয়। বেশি Campaign, বেশি Content বা বেশি Report তৈরি হলেই ভালো ফল নিশ্চিত হয় না। প্রতিটি কাজ গ্রাহকের সিদ্ধান্তে বা পরিমাপযোগ্য ব্যবসায়িক ফলে কী পরিবর্তন আনছে, সেটিই গুরুত্বপূর্ণ প্রশ্ন।`],
+  ['**একটি ভালো পর্যালোচনায় যা থাকবে**',`অডিয়েন্স, অফার, গ্রাহকের যাত্রা, বাস্তবায়নের মান এবং তথ্যের নির্ভরযোগ্যতা একসঙ্গে বিবেচনা করুন। এর কোনো একটি দুর্বল হলে সামগ্রিক ফলাফল সম্পর্কে ভুল সিদ্ধান্ত আসতে পারে। কোন বিষয় নিশ্চিত এবং কোনটি এখনো যাচাই করা বাকি, তা লিখে রাখুন।`],
+  ['**শেষ কথা**',`সব ব্যবসার জন্য একটিমাত্র সমাধান নেই। নির্দিষ্ট পরিস্থিতি বোঝা, তথ্য যাচাই করা এবং পরিমাপযোগ্য পরিবর্তন থেকে শেখার মধ্যেই ভালো সিদ্ধান্তের ভিত্তি তৈরি হয়। জনপ্রিয় বলে কোনো কৌশল অনুকরণ করার চেয়ে এই প্রক্রিয়া অনেক বেশি নির্ভরযোগ্য।`]
+ ];
+ const bank=lang==='Bangla'?bn:en;
+ let idx=0;
+ while(out.length<target && idx<bank.length){out+='\n\n'+bank[idx][0]+'\n'+bank[idx][1];idx++;}
+ return out;
+}
+function renderDraftMarkup(text){
+ const safe=esc(text);
+ return safe.split(/\n\s*\n/).map(block=>{
+  const formatted=block.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+  return '<p style="margin:0 0 15px;line-height:1.85">'+formatted.replace(/\n/g,'<br>')+'</p>';
+ }).join('');
 }
 function hashText(value){let h=2166136261;for(let i=0;i<value.length;i++){h^=value.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function humanizeDraft(text,lang,voice,level,seed){
@@ -394,75 +422,118 @@ function humanizeDraft(text,lang,voice,level,seed){
 }
 
 async function draftPost(){
- let b=getBrief(),hook=$('selectedHook').value.trim(),evidence=$('writeEvidence').value.trim(),lang=$('writeLang').value,platform=$('writePlatform').value,structure=$('structure').value,includeAbout=$('includeAbout').value==='yes',includeCTA=$('includeCTA').value==='yes',cta=includeCTA?$('closing').value:'none',postType=$('postType').value,postLength=$('postLength').value,wordLimit=getPostWordLimit(),voice=$('writingVoice')?.value||'natural',humanizeLevel=$('humanizeLevel')?.value||'balanced';
- if(!wordLimit)return;
- if(!hook){notify('Select a short hook first from Hook Research Lab.');return}
- if(!evidence&&!b.proof&&['case','story'].includes(postType)){notify('For a story or case study, provide real experience or verified facts.');return}
+ const b=getBrief(),hook=$('selectedHook').value.trim(),evidence=$('writeEvidence').value.trim()||b.proof||'',lang=$('writeLang').value,platform=$('writePlatform').value,includeAbout=$('includeAbout').value==='yes',includeCTA=$('includeCTA').value==='yes',cta=includeCTA?$('closing').value:'none',postType=$('postType').value,voice=$('writingVoice')?.value||'natural',humanizeLevel=$('humanizeLevel')?.value||'balanced',structure=$('structure').value;
+ if(!hook){notify('Select or write a clear hook before drafting.');return}
+ const hookHasBangla=/[\u0980-\u09FF]/.test(hook);
+ if((lang==='English'&&hookHasBangla)||(lang==='Bangla'&&!hookHasBangla)){notify('Hook language does not match the selected post language. Edit the hook or choose a matching hook.');return}
+ if(['story','case'].includes(postType)&&!evidence&&!b.proof){notify('Add a real experience or verified project detail for a story or case study.');return}
  await runLocalProgress('post','postRunBtn');
- const proof=evidence||'';
- const isBn=lang==='Bangla';
- const aboutBn=`আমার কাজের ক্ষেত্র ${b.expertise||'এই বিষয়'}।`;
- const aboutEn=`My work focuses on ${b.expertise||'this area'}.`;
- let paragraphs=[];
+ const target=getPostCharacterTarget(),isBn=lang==='Bangla',topic=$('hookTopic')?.value.trim()||hook.replace(/[.!?।]+$/,''),audience=b.audience|| (isBn?'আপনার লক্ষ্য গ্রাহক':'your target audience'),expertise=b.expertise|| (isBn?'আপনার পেশাগত অভিজ্ঞতা':'your professional expertise');
+ const topicHasBangla=/[\u0980-\u09FF]/.test(topic);
+ const safeTopic=(lang==='English'&&topicHasBangla)?hook.replace(/[.!?।]+$/,''):topic;
+ const heading=hook;
+ let sections=[];
+ const add=(title,body)=>sections.push((title?'**'+title+'**\n':'')+body);
  if(isBn){
   if(postType==='educational'){
-   paragraphs=[`অনেকেই বিষয়টি দেখেন, কিন্তু এর পেছনের কারণগুলো আলাদা করে যাচাই করেন না।`,`প্রথমে বুঝতে হবে সমস্যাটি কোথায় তৈরি হচ্ছে। এরপর তথ্য, প্রেক্ষাপট এবং গ্রাহকের আচরণ বিবেচনা করে সম্ভাব্য কারণগুলো আলাদা করতে হবে।`,`এরপর ছোট পরিসরে সমাধানটি পরীক্ষা করুন। কী পরিবর্তন হলো, সেটি পরিমাপ করুন। ফল না এলে অনুমান বদলান, শুধু কৌশল নয়।`,`মূল শিক্ষা হলো, কোনো পরামর্শ প্রয়োগের আগে নিজের পরিস্থিতির সঙ্গে সেটি মেলে কি না যাচাই করা।`];
+   add('বিষয়টি কেন গুরুত্বপূর্ণ',`${safeTopic} নিয়ে আলোচনা করার সময় শুধু বাহ্যিক লক্ষণ দেখলে পুরো সমস্যাটি বোঝা যায় না। এর পেছনে থাকা কারণ, সিদ্ধান্ত নেওয়ার প্রেক্ষাপট এবং গ্রাহকের বাস্তব অভিজ্ঞতা আলাদা করে দেখতে হয়।`);
+   add('যে জায়গায় মনোযোগ দেওয়া দরকার',`প্রথমে বর্তমান অবস্থা যাচাই করুন। কী ঘটছে, কারা এর প্রভাব অনুভব করছে এবং কোন তথ্য দিয়ে বিষয়টি বোঝা যাচ্ছে—এই তিনটি প্রশ্নের উত্তর খুঁজুন। এরপর অনুমান ও নিশ্চিত তথ্য আলাদা করুন।`);
+   add('কীভাবে এগোবেন',`একসঙ্গে অনেক পরিবর্তন না এনে একটি নির্দিষ্ট বিষয় বেছে নিন। পরিবর্তনের আগে বর্তমান ফল লিখে রাখুন, ছোট পরিসরে পরীক্ষা করুন এবং একই মাপকাঠিতে ফল তুলনা করুন। এতে কোন পদক্ষেপ কাজে দিয়েছে, তা বোঝা সহজ হবে।`);
+   add('যে ভুলটি এড়িয়ে চলবেন',`অন্য কোনো ব্যবসায় কাজ করেছে বলে একই পদ্ধতি নিজের ক্ষেত্রেও কাজ করবে—এমন নিশ্চয়তা নেই। ব্যবসার ধরন, অফার, প্রতিযোগিতা, গ্রাহকের উদ্দেশ্য এবং বাস্তবায়নের মান ফল বদলে দিতে পারে।`);
   } else if(postType==='opinion'){
-   paragraphs=[`আমার মতে, এই বিষয়ে সবচেয়ে বড় ভুল হলো একটিমাত্র নিয়মকে সবার জন্য কার্যকর ধরে নেওয়া।`,`একই সিদ্ধান্ত ভিন্ন ব্যবসা, গ্রাহক বা বাজারে ভিন্ন ফল দিতে পারে। তাই মতামতের পাশাপাশি প্রমাণ, সীমাবদ্ধতা এবং বাস্তব পরিস্থিতিও বিবেচনা করা দরকার।`,`আমি বরং সিদ্ধান্ত নেওয়ার আগে তিনটি বিষয় দেখি: লক্ষ্য কী, কোন তথ্য পাওয়া যাচ্ছে, এবং ফলাফল কীভাবে যাচাই করা হবে।`];
+   add('আমার দৃষ্টিভঙ্গি',`${safeTopic} বিষয়ে আমার মূল বক্তব্য হলো, জনপ্রিয় মতামতকে সরাসরি নিজের সিদ্ধান্তের ভিত্তি করা ঠিক নয়। বাস্তব পরিস্থিতি ও প্রমাণ না দেখে নেওয়া সিদ্ধান্ত অনেক সময় অপ্রয়োজনীয় কাজ বাড়ায়।`);
+   add('কেন বিষয়টি গুরুত্বপূর্ণ',`একই কৌশল ভিন্ন ব্যবসায় ভিন্ন ফল দিতে পারে। তাই কোনো সিদ্ধান্তের আগে লক্ষ্য, সীমাবদ্ধতা, গ্রাহকের প্রয়োজন এবং ফল মাপার পদ্ধতি পরিষ্কার থাকা দরকার।`);
+   add('আমি যেভাবে বিবেচনা করি',`আমি সাধারণত তিনটি বিষয় দেখি: সমস্যাটি আসলে কোথায়, হাতে থাকা তথ্য কী বলছে, এবং পরিবর্তনের পর কোন সূচকে উন্নতি দেখা উচিত। এই প্রশ্নগুলোর উত্তর না থাকলে সিদ্ধান্তটি এখনো প্রস্তুত নয়।`);
   } else if(postType==='howto'){
-   paragraphs=[`এটি কাজে লাগাতে কয়েকটি ধাপ অনুসরণ করা যায়:`,`১. প্রথমে নির্দিষ্ট লক্ষ্য ঠিক করুন।\n২. বর্তমান অবস্থা ও প্রাসঙ্গিক তথ্য সংগ্রহ করুন।\n৩. সবচেয়ে সম্ভাব্য সমস্যাটি চিহ্নিত করুন।\n৪. একটি পরিবর্তন পরীক্ষা করুন।\n৫. ফলাফল পরিমাপ করে পরবর্তী সিদ্ধান্ত নিন।`,`একসঙ্গে অনেক কিছু বদলালে কোন পরিবর্তনে ফল এসেছে, তা বোঝা কঠিন হয়। তাই ধাপে ধাপে এগোনো ভালো।`];
+   add('ধাপে ধাপে করণীয়',`১. প্রথমে একটি নির্দিষ্ট লক্ষ্য ঠিক করুন।\n২. বর্তমান অবস্থা ও প্রাসঙ্গিক তথ্য সংগ্রহ করুন।\n৩. সবচেয়ে গুরুত্বপূর্ণ বাধাটি চিহ্নিত করুন।\n৪. একটি পরিবর্তন ছোট পরিসরে পরীক্ষা করুন।\n৫. ফলাফল একই মাপকাঠিতে পরিমাপ করুন।\n৬. শেখা বিষয় অনুযায়ী পরবর্তী পদক্ষেপ নিন।`);
+   add('কেন এই পদ্ধতি কার্যকর',`একসঙ্গে অনেক কিছু বদলালে কোন পরিবর্তনে ফল এসেছে, তা আলাদা করা কঠিন হয়। ধাপে ধাপে পরীক্ষা করলে সিদ্ধান্তের পেছনের যুক্তি পরিষ্কার থাকে এবং ভুল থেকে শেখাও সহজ হয়।`);
   } else if(postType==='story'){
-   paragraphs=[`একটি বাস্তব অভিজ্ঞতা থেকে বিষয়টি বোঝানো যায়:`,` ${proof} `,`এই অভিজ্ঞতা থেকে আমার শিক্ষা হলো, শুধু ফলাফল নয়, সিদ্ধান্ত নেওয়ার প্রক্রিয়াটিও গুরুত্বপূর্ণ। একই পদ্ধতি সব জায়গায় প্রয়োগ না করে প্রেক্ষাপট বুঝে কাজ করা দরকার।`];
+   add('প্রেক্ষাপট',`এই অভিজ্ঞতাটি ${safeTopic} নিয়ে একটি বাস্তব শিক্ষা তুলে ধরে।`);
+   add('যা ঘটেছিল',evidence);
+   add('আমি যা শিখেছি',`এই অভিজ্ঞতা মনে করিয়ে দেয়, শুধু ফলাফল নয়—সেই ফলাফলে পৌঁছানোর প্রক্রিয়াটিও গুরুত্বপূর্ণ। পরেরবার একই ধরনের সিদ্ধান্ত নেওয়ার আগে প্রেক্ষাপট, তথ্য এবং সীমাবদ্ধতা আরও সতর্কভাবে যাচাই করা দরকার।`);
   } else if(postType==='case'){
-   paragraphs=[`একটি প্রকল্পের অভিজ্ঞতা এখানে প্রাসঙ্গিক:`,` ${proof} `,`এ ধরনের কাজ থেকে বোঝা যায়, সমস্যার সঠিক সংজ্ঞা, নির্ভরযোগ্য তথ্য এবং ফলাফল যাচাইয়ের পদ্ধতি একসঙ্গে না থাকলে ভালো সিদ্ধান্ত নেওয়া কঠিন।`];
+   add('প্রকল্পের প্রেক্ষাপট',`নিচের উদাহরণটি ${safeTopic} বিষয়ে একটি নির্দিষ্ট কাজের অভিজ্ঞতা তুলে ধরে।`);
+   add('প্রকল্পের তথ্য',evidence);
+   add('মূল শিক্ষা',`এই উদাহরণ থেকে বোঝা যায়, কাজের শুরুতেই সমস্যা, প্রত্যাশিত ফল এবং পরিমাপের পদ্ধতি পরিষ্কার করা জরুরি। বাস্তব তথ্য ছাড়া ফলাফল সম্পর্কে বড় দাবি করা উচিত নয়।`);
   } else if(postType==='industry'){
-   paragraphs=[`এই পরিবর্তনটি শুধু একটি কৌশলের বিষয় নয়। এটি ব্যবসার সিদ্ধান্ত নেওয়ার ধরনকেও প্রভাবিত করতে পারে।`,`তাই আলোচনায় শুধু নতুন সুযোগ নয়, বাস্তবায়নের খরচ, সীমাবদ্ধতা এবং গ্রাহকের অভিজ্ঞতাও রাখা দরকার।`,`যারা এখনই বিষয়টি মূল্যায়ন করছেন, তাদের জন্য সবচেয়ে ভালো শুরু হলো নিজের তথ্য ও বাজারের বাস্তবতা যাচাই করা।`];
+   add('পরিবর্তনটি কেন নজরে রাখা দরকার',`${safeTopic} নিয়ে বাজারের আলোচনা বা পরিবর্তন মূল্যায়ন করার সময় শুধু নতুনত্বের দিকে তাকালে হবে না। এর বাস্তব প্রয়োগ, খরচ, সীমাবদ্ধতা এবং গ্রাহকের ওপর প্রভাবও বিবেচনা করতে হবে।`);
+   add('ব্যবসার জন্য এর অর্থ',`প্রতিটি ব্যবসার জন্য একই সুযোগ বা ঝুঁকি তৈরি হয় না। নিজের গ্রাহক, ব্যবসার মডেল এবং বর্তমান সক্ষমতার সঙ্গে বিষয়টি কতটা প্রাসঙ্গিক, সেটিই আগে যাচাই করুন।`);
+   add('পরবর্তী পদক্ষেপ',`শোনা কথার ভিত্তিতে বড় সিদ্ধান্ত না নিয়ে নির্ভরযোগ্য তথ্য সংগ্রহ করুন, ছোট পরিসরে পরীক্ষা করুন এবং ফলাফল পর্যালোচনা করুন।`);
   } else if(postType==='promotional'){
-   paragraphs=[`${b.offer||'আমাদের সেবা'} যেসব ব্যবসার জন্য প্রাসঙ্গিক, তাদের ক্ষেত্রে প্রথম কাজ হওয়া উচিত বর্তমান অবস্থা ও লক্ষ্য পরিষ্কার করা।`,`সঠিক সমাধান নির্ভর করে ব্যবসার প্রয়োজন, বিদ্যমান সেটআপ এবং পরিমাপযোগ্য লক্ষ্যের ওপর। তাই আগে প্রয়োজন বোঝা, তারপর উপযুক্ত কাজের পরিকল্পনা করা জরুরি।`];
+   add('সমস্যাটি বুঝে শুরু করুন',`${safeTopic} নিয়ে সমস্যায় থাকা ব্যবসার জন্য প্রথম প্রয়োজন হলো বর্তমান অবস্থা ও কাঙ্ক্ষিত ফল পরিষ্কার করা।`);
+   add('কাজের পদ্ধতি',`সমাধান নির্ভর করে ব্যবসার প্রয়োজন, বিদ্যমান সেটআপ, গ্রাহকের আচরণ এবং ফল পরিমাপের সক্ষমতার ওপর। তাই আগে প্রয়োজন যাচাই, তারপর উপযুক্ত পরিকল্পনা—এই ক্রম অনুসরণ করা উচিত।`);
+   add('কাদের জন্য প্রাসঙ্গিক',`${audience} যদি এই সমস্যার মুখোমুখি হন, তাহলে প্রথমে নিজের বর্তমান প্রক্রিয়াটি পর্যালোচনা করুন।`);
   } else {
-   paragraphs=[`এই বিষয়ে সবার অভিজ্ঞতা একরকম নয়। কারও কাছে একটি পদ্ধতি কার্যকর, অন্য কারও ক্ষেত্রে সেটি নাও হতে পারে।`,`আপনার সিদ্ধান্তে কোন বিষয়টি সবচেয়ে বেশি প্রভাব ফেলে, সেটি বোঝা গুরুত্বপূর্ণ।`];
-  }
-  if(proof && !['story','case'].includes(postType)) paragraphs.splice(1,0,`প্রাসঙ্গিক তথ্য বা উদাহরণ:\n${proof}`);
-  if(includeAbout) paragraphs.push(aboutBn);
-  let end='';
-  if(includeCTA){
-   end=cta==='question'?'আপনার অভিজ্ঞতায় বিষয়টি কীভাবে কাজ করেছে?':cta==='discussion'?'আপনার পর্যবেক্ষণ বা অভিজ্ঞতা থাকলে আলোচনায় যোগ করতে পারেন।':cta==='booking'?`এ বিষয়ে আপনার ব্যবসার প্রয়োজন নিয়ে আলোচনা করতে চাইলে আমার সঙ্গে পরামর্শের সময় নির্ধারণ করতে পারেন: https://calendly.com/itsumon/adstracking`:cta==='profile'?`আমার কাজ ও বিস্তারিত জানতে ওয়েবসাইটে দেখতে পারেন: https://www.itsumon.com/`: 'আপনার ব্যবসায় এই বিষয়টি পর্যালোচনা করতে চাইলে প্রাসঙ্গিকভাবে যোগাযোগ করতে পারেন।';
-   paragraphs.push(end);
+   add('আলোচনার মূল বিষয়',`${safeTopic} নিয়ে সবার অভিজ্ঞতা একরকম নয়। একটি পদ্ধতি এক জায়গায় কার্যকর হলেও অন্য প্রেক্ষাপটে একই ফল নাও দিতে পারে।`);
+   add('যে প্রশ্নটি করা দরকার',`আপনার সিদ্ধান্তে কোন বিষয়টি সবচেয়ে বেশি প্রভাব ফেলে—লক্ষ্য, তথ্য, বাজেট, গ্রাহকের প্রয়োজন, নাকি বাস্তবায়নের সক্ষমতা?`);
   }
  } else {
-  if(postType==='educational') paragraphs=[`The issue is often more specific than it first appears. Before choosing a tactic, identify where the problem actually starts.`,`Separate the symptoms from the likely causes. Review the available evidence, the customer context and the outcome you are trying to improve.`,`Then test one meaningful change at a time. Measure what changed, learn from the result and adjust the approach.`,`The practical lesson: validate the context before applying advice that may have worked somewhere else.`];
-  else if(postType==='opinion') paragraphs=[`My view is that one-size-fits-all advice creates avoidable mistakes.`,`The same decision can produce different outcomes across businesses, audiences and markets. Good judgment means looking at evidence, constraints and context rather than repeating a popular opinion.`,`I would start with three questions: What is the objective? What does the available evidence show? How will the outcome be measured?`];
-  else if(postType==='howto') paragraphs=[`A practical way to approach it:`,`1. Define one clear objective.\n2. Gather the relevant baseline information.\n3. Identify the most likely source of friction.\n4. Test one change.\n5. Measure the result before deciding what comes next.`,`Changing too many variables at once makes it difficult to understand what actually worked.`];
-  else if(postType==='story') paragraphs=[`A real experience helps explain this better:`,` ${proof} `,`The lesson I took from it is that the process behind a result matters as much as the result itself. Context should guide the next decision.`];
-  else if(postType==='case') paragraphs=[`One project example is relevant here:`,` ${proof} `,`This illustrates why problem definition, reliable measurement and a clear evaluation method need to work together.`];
-  else if(postType==='industry') paragraphs=[`This development is not just about a new tactic. It can change how businesses make decisions.`,`The discussion should include not only the opportunity, but also implementation costs, limitations and customer impact.`,`A sensible first step is to compare the trend with your own data and market reality.`];
-  else if(postType==='promotional') paragraphs=[`${b.offer||'The service'} may be relevant for businesses facing this challenge. The right starting point is to understand the current setup, business objective and measurement requirements.`,`The solution should follow the actual need, not a preselected package or assumption.`];
-  else paragraphs=[`People can have very different experiences with this. A method that works in one situation may not work in another.`,`The useful question is which factors should guide the decision in your context.`];
-  if(proof && !['story','case'].includes(postType)) paragraphs.splice(1,0,`Relevant evidence or example:\n${proof}`);
-  if(includeAbout) paragraphs.push(aboutEn);
-  if(includeCTA){
-   let end=cta==='question'?'What has your experience been?':cta==='discussion'?'I would be interested in hearing other practical perspectives.':cta==='booking'?`If you would like to discuss your business requirements, you can book a consultation: https://calendly.com/itsumon/adstracking`:cta==='profile'?`You can learn more about my work at https://www.itsumon.com/`:'If this is a priority for your business, feel free to start a relevant conversation.';
-   paragraphs.push(end);
+  if(postType==='educational'){
+   add('Why this matters',`When discussing ${safeTopic}, looking only at the visible symptom rarely explains the full problem. The underlying cause, decision context and actual customer experience need to be examined separately.`);
+   add('What deserves attention',`Start by establishing what is happening, who is affected and which information supports that observation. Separate confirmed facts from assumptions before deciding what to change.`);
+   add('A practical way forward',`Choose one specific factor instead of changing everything at once. Record the baseline, test the change on a controlled scale and compare the result using the same measure.`);
+   add('The mistake to avoid',`A tactic that worked for another business is not automatically right for yours. Business model, offer, competition, customer intent and execution quality can all change the outcome.`);
+  } else if(postType==='opinion'){
+   add('My perspective',`My view on ${safeTopic} is that popular advice should not become an automatic decision rule. Without evidence and context, following a widely repeated recommendation can create unnecessary work.`);
+   add('Why it matters',`The same approach can produce different outcomes across businesses. Objectives, constraints, customer needs and measurement methods should be clear before a decision is made.`);
+   add('How I assess it',`I would begin with three questions: Where is the actual problem? What does the available information support? Which metric would show whether a change helped? If those answers are missing, the decision is not ready.`);
+  } else if(postType==='howto'){
+   add('A step-by-step approach',`1. Define one specific objective.\n2. Gather the current baseline and relevant information.\n3. Identify the most important constraint.\n4. Test one change on a controlled scale.\n5. Measure the result against the same baseline.\n6. Use what you learn to decide the next step.`);
+   add('Why this process helps',`Changing several things at once makes it difficult to identify what caused the result. A staged approach keeps the reasoning visible and makes the lessons easier to apply.`);
+  } else if(postType==='story'){
+   add('The context',`This experience offers a practical lesson related to ${safeTopic}.`);
+   add('What happened',evidence);
+   add('What I learned',`The experience is a reminder that the process behind an outcome matters as much as the outcome itself. Similar decisions should be guided by context, evidence and constraints rather than assumptions.`);
+  } else if(postType==='case'){
+   add('Project context',`The following example describes a specific piece of work related to ${safeTopic}.`);
+   add('Project details',evidence);
+   add('The lesson',`The example shows why the problem, intended outcome and measurement method should be defined at the start. Results should never be exaggerated beyond the evidence available.`);
+  } else if(postType==='industry'){
+   add('Why this deserves attention',`When evaluating a market discussion or development around ${safeTopic}, novelty is only one part of the picture. Practical use, cost, limitations and customer impact matter just as much.`);
+   add('What it means for a business',`The same opportunity or risk does not apply equally to every company. Assess its relevance against your customers, business model and current capabilities.`);
+   add('A sensible next step',`Avoid making a major decision based only on what people are saying. Gather reliable information, test on a small scale and review the outcome.`);
+  } else if(postType==='promotional'){
+   add('Start with the real problem',`For a business facing a challenge related to ${safeTopic}, the first step is to clarify the current situation and the outcome that matters.`);
+   add('The working approach',`The right solution depends on business needs, the existing setup, customer behaviour and the ability to measure results. Understand the requirement first; plan the work second.`);
+   add('Who this is relevant for',`If you are a ${audience.toLowerCase()} dealing with this challenge, begin by reviewing the process you currently use.`);
+  } else {
+   add('The point worth discussing',`People can have different experiences with ${safeTopic}. An approach that works in one context may not produce the same result somewhere else.`);
+   add('A useful question',`Which factor has the greatest influence on your decision: the objective, available evidence, budget, customer need or ability to execute?`);
   }
  }
- let body=[hook,...paragraphs].filter(Boolean).join('\n\n');
- // Apply the selected maximum. This local prototype does not add filler to force a minimum.
- body=cleanGeneratedText(body,lang);
- body=humanizeDraft(body,lang,voice,humanizeLevel,hook+proof+postType);
- let words=body.split(/\s+/).filter(Boolean);
- if(words.length>wordLimit.max) body=words.slice(0,wordLimit.max).join(' ').replace(/\s+([,.!?।])/g,'$1')+'…';
- lastPost=body;$('postOutput').classList.remove('empty');$('postOutput').textContent=body;
- $('draftMeta').textContent=platform+' · '+lang+' · '+postType+' · '+voice+' voice · '+body.split(/\s+/).filter(Boolean).length+' words · '+new Date().toLocaleTimeString();
- addActivity('Post draft developed',`${platform} · ${lang} · ${postType}`);
- notify('Draft prepared. Review the facts and edit it in your own voice.');
+ if(evidence&&!['story','case'].includes(postType)) add(isBn?'বাস্তব তথ্য ও পর্যবেক্ষণ':'Evidence and observations',evidence);
+ if(includeAbout) add(isBn?'আমার পেশাগত দৃষ্টিভঙ্গি':'Professional perspective',isBn?`আমার কাজের ক্ষেত্র ${expertise}। তাই এ ধরনের বিষয়ে আমি অনুমানের চেয়ে নির্ভরযোগ্য তথ্য, সঠিক পরিমাপ এবং বাস্তব প্রয়োগকে বেশি গুরুত্ব দিই।`:`My work focuses on ${expertise}. That is why I place more value on reliable information, accurate measurement and practical implementation than on assumptions.`);
+ if(includeCTA){
+  const endings=isBn?{
+   question:'আপনার অভিজ্ঞতায় এই বিষয়টির সবচেয়ে গুরুত্বপূর্ণ দিক কোনটি?',discussion:'আপনার বাস্তব অভিজ্ঞতা বা পর্যবেক্ষণ থাকলে আলোচনায় শেয়ার করতে পারেন।',booking:'এ বিষয়ে আপনার ব্যবসার প্রয়োজন নিয়ে আলোচনা করতে চাইলে সময় নির্ধারণ করতে পারেন: https://calendly.com/itsumon/adstracking',profile:'আমার কাজ সম্পর্কে জানতে পারেন: https://www.itsumon.com/',service:'আপনার ব্যবসায় বিষয়টি পর্যালোচনা করতে চাইলে প্রাসঙ্গিকভাবে যোগাযোগ করতে পারেন।'
+  }:{
+   question:'What has your experience been with this? Which factor matters most in your context?',discussion:'If you have a practical observation, I would welcome a thoughtful addition to the discussion.',booking:'If you would like to discuss your business requirements, you can book a consultation: https://calendly.com/itsumon/adstracking',profile:'You can learn more about my work at https://www.itsumon.com/',service:'If this is relevant to your business, consider reviewing the process before choosing the next step.'
+  };
+  add('',endings[cta]||endings.question);
+ }
+ let body=heading+'\n\n'+sections.join('\n\n');
+ body=cleanGeneratedText(body,lang,platform);
+ body=humanizeDraft(body,lang,voice,humanizeLevel,hook+evidence+postType);
+ body=expandDraftToTarget(body,target,lang,safeTopic,postType);
+ if(lang==='Bangla'&&platform==='Facebook') body=addFacebookEnglishTerms(body,target);
+ body=cleanGeneratedText(body,lang,platform);
+ // Keep the draft readable rather than padding it with repeated filler to hit an exact character count.
+ lastPost=body;$('postOutput').classList.remove('empty');$('postOutput').innerHTML=renderDraftMarkup(body);
+ $('draftMeta').textContent=platform+' · '+lang+' · '+postType+' · '+body.length.toLocaleString()+' characters · target '+target.toLocaleString();
+ addActivity('Offline post draft prepared',`${platform} · ${lang} · ${postType}`);
+ notify(body.length<target?'Draft prepared. Add specific facts or examples to develop it further without filler.':'Structured draft prepared. Review and edit before publishing.');
 }
 async function analyzeComment(){
  let src=$('commentSource').value.trim(),view=$('commentView').value.trim(),lang=$('commentLang').value,purpose=$('commentPurpose').value;
  if(src.length<35){notify('Paste the complete post text before analysis.');return}
  await runLocalProgress('comment','commentRunBtn');
  let sentences=src.split(/[.!?।\\n]+/).map(x=>x.trim()).filter(x=>x.length>15),main=sentences.slice(0,2).join('. ').slice(0,280),hasMetric=/\\b(data|metric|roi|conversion|analytics|performance|revenue|ডেটা|ফলাফল|কনভার্সন)\\b/i.test(src),hasPeople=/\\b(team|people|customer|client|leadership|মানুষ|গ্রাহক|টিম)\\b/i.test(src);
- let angle=view||(hasMetric?'ফলাফল ও তথ্যের নির্ভরযোগ্যতা':hasPeople?'মানুষ, গ্রাহক-অভিজ্ঞতা ও কাজের প্রক্রিয়া':'বিষয়টির বাস্তব প্রয়োগ ও প্রেক্ষাপট');
- let tone=/!|amazing|incredible|অসাধারণ|দারুণ/i.test(src)?'উচ্ছ্বসিত বা প্রচারণামূলক ভাষার ইঙ্গিত':'ব্যাখ্যামূলক বা কথোপকথনধর্মী ভাষার ইঙ্গিত (প্রাথমিক অনুমান)';
+ let angle=lang==='English'
+  ? (hasMetric?'measurement reliability and evidence':hasPeople?'customer experience and team processes':'practical application and context')
+  : (view||(hasMetric?'ফলাফল ও তথ্যের নির্ভরযোগ্যতা':hasPeople?'মানুষ, গ্রাহক-অভিজ্ঞতা ও কাজের প্রক্রিয়া':'বিষয়টির বাস্তব প্রয়োগ ও প্রেক্ষাপট'));
+ let tone=lang==='English'
+  ? (/!|amazing|incredible/i.test(src)?'Enthusiastic or promotional language (initial estimate)':'Explanatory or conversational language (initial estimate)')
+  : (/!|amazing|incredible|অসাধারণ|দারুণ/i.test(src)?'উচ্ছ্বসিত বা প্রচারণামূলক ভাষার ইঙ্গিত':'ব্যাখ্যামূলক বা কথোপকথনধর্মী ভাষার ইঙ্গিত (প্রাথমিক অনুমান)');
  let comment='';
  if(lang==='Bangla'){
   comment=purpose==='Ask a thoughtful question'
